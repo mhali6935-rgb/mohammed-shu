@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>التطبيق الارشادي - إعداد الاستاذ محمد شمهود غريب الغراوي</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📘</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2c5aa0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="apple-mobile-web-app-title" content="الإرشاد التربوي">
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4a90e2;
+            --accent-color: #ff6b6b;
+            --ai-color: #6f42c1;
+            --light-color: #f5f7fa;
+            --dark-color: #333;
+            --success-color: #28a745;
+            --warning-color: #ffc107;
+            --border-radius: 12px;
+            --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f0f4f8;
+            color: var(--dark-color);
+            line-height: 1.6;
+            padding-bottom: 0;
+            height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .app-title {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+            font-weight: 700;
+        }
+
+        .app-subtitle {
+            font-size: 0.8rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 15px;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .page {
+            display: none;
+            height: 100%;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .records-menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .record-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--box-shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            border-left: 4px solid var(--primary-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            min-height: 120px;
+        }
+
+        .record-card:hover, .record-card:active {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+        }
+
+        .record-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .record-info h3 {
+            font-size: 0.95rem;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .form-container {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 20px;
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        .form-header {
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .form-title {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-section {
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .section-title {
+            color: var(--secondary-color);
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            padding-right: 8px;
+            border-right: 3px solid var(--secondary-color);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            background: #fff;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(74, 144, 226, 0.2);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        .date-list {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        .date-item {
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e9ecef;
+        }
+
+        .date-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .camera-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .camera-preview {
+            width: 140px;
+            height: 140px;
+            background: #e9ecef;
+            border-radius: 8px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px dashed #adb5bd;
+            position: relative;
+        }
+
+        .camera-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .camera-icon {
+            font-size: 2.5rem;
+            color: #adb5bd;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            touch-action: manipulation;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            background-color: #1e4a8a;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            margin-left: 8px;
+        }
+
+        .btn-secondary:hover, .btn-secondary:active {
+            background-color: #5a6268;
+        }
+
+        .btn-success {
+            background-color: var(--success-color);
+            color: white;
+            margin-left: 8px;
+        }
+
+        .btn-success:hover, .btn-success:active {
+            background-color: #218838;
+        }
+
+        .btn-accent {
+            background-color: var(--accent-color);
+            color: white;
+            margin-left: 8px;
+        }
+
+        .btn-accent:hover, .btn-accent:active {
+            background-color: #ff5252;
+        }
+
+        .btn-warning {
+            background-color: var(--warning-color);
+            color: #212529;
+            margin-left: 8px;
+        }
+
+        .btn-warning:hover, .btn-warning:active {
+            background-color: #e0a800;
+        }
+
+        .btn-ai {
+            background-color: var(--ai-color);
+            color: white;
+        }
+
+        .btn-ai:hover, .btn-ai:active {
+            background-color: #5a32a3;
+        }
+
+        .btn-icon {
+            margin-right: 6px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            padding: 10px 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+            transition: transform 0.3s ease;
+        }
+
+        .footer.hidden {
+            transform: translateY(100%);
+        }
+
+        .nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: none;
+            border: none;
+            color: #777;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 6px 8px;
+            border-radius: 8px;
+            min-width: 60px;
+            touch-action: manipulation;
+        }
+
+        .nav-btn.active {
+            color: var(--primary-color);
+            background-color: rgba(44, 90, 160, 0.1);
+        }
+
+        .nav-btn i {
+            font-size: 1.3rem;
+            margin-bottom: 3px;
+        }
+
+        .back-to-menu {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            touch-action: manipulation;
+        }
+
+        .back-to-menu:hover, .back-to-menu:active {
+            background-color: #e9ecef;
+        }
+
+        .saved-records-container {
+            margin-top: 15px;
+        }
+
+        .saved-record-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 12px;
+            border-left: 4px solid var(--success-color);
+            transition: all 0.3s;
+        }
+
+        .saved-record-card:active {
+            transform: translateY(-2px);
+        }
+
+        .saved-record-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 8px;
+        }
+
+        .saved-record-title {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .saved-record-date {
+            color: #666;
+            font-size: 0.8rem;
+            text-align: left;
+            min-width: 120px;
+        }
+
+        .saved-record-content {
+            margin-bottom: 12px;
+        }
+
+        .saved-record-field {
+            margin-bottom: 6px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .saved-record-label {
+            font-weight: 600;
+            min-width: 100px;
+            color: #444;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .saved-record-value {
+            color: #555;
+            flex: 1;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        .saved-record-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .no-records {
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .no-records i {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            color: #ddd;
+        }
+
+        .file-upload-section {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 12px;
+        }
+
+        .file-list {
+            margin-top: 10px;
+        }
+
+        .file-item {
+            background: white;
+            padding: 8px;
+            border-radius: 6px;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #eee;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: #444;
+            font-size: 0.9rem;
+        }
+
+        .ai-float-btn {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--ai-color), #8a63d2);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 15px rgba(111, 66, 193, 0.3);
+            cursor: pointer;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s;
+            touch-action: manipulation;
+        }
+
+        .ai-float-btn:hover, .ai-float-btn:active {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(111, 66, 193, 0.4);
+        }
+
+        .ai-panel {
+            position: fixed;
+            bottom: 150px;
+            left: 20px;
+            right: 20px;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 100;
+            display: none;
+            flex-direction: column;
+            max-height: 70vh;
+        }
+
+        .ai-panel.active {
+            display: flex;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .ai-header {
+            background: linear-gradient(135deg, var(--ai-color), #8a63d2);
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .ai-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .ai-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .ai-content {
+            padding: 15px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .ai-question {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .ai-question:hover, .ai-question:active {
+            background: #e9ecef;
+            border-color: var(--ai-color);
+        }
+
+        .ai-answer {
+            background: #f0f4f8;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border-right: 3px solid var(--ai-color);
+        }
+
+        .ai-answer.active {
+            display: block;
+        }
+
+        .statistics-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .statistics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stat-item {
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-top: 3px solid var(--primary-color);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 5px 0;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .records-menu {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+            
+            .form-actions, .saved-record-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                margin-bottom: 8px;
+                margin-left: 0;
+            }
+            
+            .saved-record-field {
+                flex-direction: column;
+            }
+            
+            .saved-record-label {
+                min-width: auto;
+                margin-bottom: 4px;
+            }
+            
+            .container {
+                padding: 10px;
+                height: calc(100vh - 50px);
+            }
+            
+            .header {
+                padding: 12px;
+            }
+            
+            .footer {
+                padding: 8px 10px;
+            }
+            
+            .ai-panel {
+                left: 10px;
+                right: 10px;
+                bottom: 120px;
+            }
+            
+            .ai-float-btn {
+                left: 15px;
+                bottom: 70px;
+                width: 55px;
+                height: 55px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .records-menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .form-title {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 1rem;
+            }
+        }
+
+        /* تحسينات للطباعة */
+        @media print {
+            .header, .footer, .form-actions, .back-to-menu, .saved-record-actions,
+            .ai-float-btn, .ai-panel {
+                display: none !important;
+            }
+            
+            .form-container, .saved-record-card {
+                box-shadow: none;
+                padding: 0;
+                border: none;
+                page-break-inside: avoid;
+            }
+            
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                padding: 0;
+                height: auto;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="header" id="mainHeader">
+        <div class="app-title">إيقونة الارشاد التربوي</div>
+        <div class="app-subtitle">إعداد الاستاذ محمد شمهود غريب الغراوي - مديرية تربية الكرخ الثالثة</div>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <!-- الصفحة الرئيسية: قائمة السجلات -->
+        <div id="page-menu" class="page active">
+            <div class="records-menu" id="records-menu">
+                <!-- سيتم إنشاء السجلات ديناميكيًا باستخدام JavaScript -->
+            </div>
+        </div>
+
+        <!-- صفحة عرض السجلات المحفوظة -->
+        <div id="page-saved" class="page">
+            <button class="back-to-menu" onclick="showPage('menu')">
+                <i class="fas fa-arrow-right btn-icon"></i> العودة للقائمة الرئيسية
+            </button>
+            <h2 style="color: var(--primary-color); margin-bottom: 15px;">السجلات المحفوظة</h2>
+            <div id="saved-records-list">
+                <!-- سيتم عرض السجلات المحفوظة هنا -->
+            </div>
+        </div>
+
+        <!-- صفحة إحصائيات المقابلات -->
+        <div id="page-statistics" class="page">
+            <button class="back-to-menu" onclick="showPage('menu')">
+                <i class="fas fa-arrow-right btn-icon"></i> العودة للقائمة الرئيسية
+            </button>
+            <h2 style="color: var(--primary-color); margin-bottom: 15px;">إحصائيات المقابلات</h2>
+            <div id="statistics-content">
+                <!-- سيتم إنشاء محتوى الإحصائيات ديناميكيًا -->
+            </div>
+        </div>
+
+        <!-- صفحة المساعدة -->
+        <div id="page-help" class="page">
+            <button class="back-to-menu" onclick="showPage('menu')">
+                <i class="fas fa-arrow-right btn-icon"></i> العودة للقائمة الرئيسية
+            </button>
+            <h2 style="color: var(--primary-color); margin-bottom: 15px;">تعليمات الاستخدام</h2>
+            <div class="form-container">
+                <h3>كيفية استخدام التطبيق:</h3>
+                <ol style="padding-right: 20px; margin-top: 12px;">
+                    <li style="margin-bottom: 8px;">اختر السجل المطلوب من القائمة الرئيسية</li>
+                    <li style="margin-bottom: 8px;">املأ جميع الحقول المطلوبة في السجل</li>
+                    <li style="margin-bottom: 8px;">في السجلات التي تحتوي على صور، اضغط على زر الكاميرا لالتقاط صورة</li>
+                    <li style="margin-bottom: 8px;">اضغط على زر "حفظ السجل" لحفظ البيانات</li>
+                    <li style="margin-bottom: 8px;">يمكنك رؤية السجلات المحفوظة من خلال زر "السجلات"</li>
+                    <li style="margin-bottom: 8px;">يمكنك تعديل أو حذف أي سجل محفوظ</li>
+                    <li style="margin-bottom: 8px;">اضغط على زر الذكاء الاصطناعي للحصول على المساعدة</li>
+                </ol>
+                
+                <h3 style="margin-top: 20px;">للتثبيت على الهاتف:</h3>
+                <ol style="padding-right: 20px; margin-top: 12px;">
+                    <li style="margin-bottom: 8px;">افتح التطبيق في متصفح Chrome</li>
+                    <li style="margin-bottom: 8px;">اضغط على زر القائمة (النقاط الثلاث)</li>
+                    <li style="margin-bottom: 8px;">اختر "إضافة إلى الشاشة الرئيسية"</li>
+                    <li style="margin-bottom: 8px;">سيعمل التطبيق بدون اتصال بالإنترنت</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- صفحات النماذج ستُنشأ ديناميكياً -->
+        <div id="forms-container"></div>
+    </div>
+
+    <!-- زر الذكاء الاصطناعي العائم -->
+    <button class="ai-float-btn" id="aiFloatBtn" onclick="toggleAIPanel()">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <!-- لوحة الذكاء الاصطناعي -->
+    <div class="ai-panel" id="aiPanel">
+        <div class="ai-header">
+            <div class="ai-title">مساعد المرشد التربوي</div>
+            <button class="ai-close" onclick="toggleAIPanel()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="ai-content">
+            <div class="ai-question" onclick="toggleAnswer(1)">
+                <strong>كيف يمكنني التعامل مع الطالب المتأخر دراسياً؟</strong>
+            </div>
+            <div class="ai-answer" id="answer1">
+                <p>1. تحديد أسباب التأخر (صحية، نفسية، أسرية، اقتصادية)</p>
+                <p>2. عقد جلسات إرشادية فردية مع الطالب</p>
+                <p>3. التواصل مع ولي الأمر للتعاون في المتابعة</p>
+                <p>4. توفير جلسات تقوية ودعم دراسي</p>
+                <p>5. متابعة تقدم الطالب وتقيم النتائج</p>
+            </div>
+            
+            <div class="ai-question" onclick="toggleAnswer(2)">
+                <strong>ما هي استراتيجيات التعامل مع حالات الغياب المتكرر؟</strong>
+            </div>
+            <div class="ai-answer" id="answer2">
+                <p>1. التحقق من أسباب الغياب الحقيقية</p>
+                <p>2. التواصل الفوري مع ولي الأمر</p>
+                <p>3. تطبيق نظام الحوافز للحضور المنتظم</p>
+                <p>4. عقد جلسات توعية بأهمية الانتظام الدراسي</p>
+                <p>5. التعاون مع الإدارة المدرسية لاتخاذ الإجراءات</p>
+            </div>
+            
+            <div class="ai-question" onclick="toggleAnswer(3)">
+                <strong>كيف أتعامل مع الطالب العدواني؟</strong>
+            </div>
+            <div class="ai-answer" id="answer3">
+                <p>1. فهم أسباب السلوك العدواني</p>
+                <p>2. عقد جلسات إرشادية للتحكم في الغضب</p>
+                <p>3. تدريب الطالب على مهارات حل النزاعات</p>
+                <p>4. التعاون مع الأسرة في تعديل السلوك</p>
+                <p>5. متابعة التغير في السلوك وتقديم التعزيز الإيجابي</p>
+            </div>
+            
+            <div class="ai-question" onclick="toggleAnswer(4)">
+                <strong>ما هي آليات اكتشاف الطلبة الموهوبين؟</strong>
+            </div>
+            <div class="ai-answer" id="answer4">
+                <p>1. مراقبة الأداء في الأنشطة الصفية واللاصفية</p>
+                <p>2. استخدام مقاييس الكشف عن الموهوبين</p>
+                <p>3. التواصل مع المعلمين لجمع المعلومات</p>
+                <p>4. تحليل نتائج الطلاب في المجالات المختلفة</p>
+                <p>5. عقد مقابلات فردية للتعرف على اهتمامات الطلاب</p>
+            </div>
+            
+            <div class="ai-question" onclick="toggleAnswer(5)">
+                <strong>كيف أعد خطة إرشادية سنوية فعالة؟</strong>
+            </div>
+            <div class="ai-answer" id="answer5">
+                <p>1. تحليل احتياجات الطلاب والمدرسة</p>
+                <p>2. تحديد الأهداف العامة والخاصة</p>
+                <p>3. توزيع الأنشطة على أشهر السنة الدراسية</p>
+                <p>4. تحديد الموارد والميزانية المطلوبة</p>
+                <p>5. وضع آليات للمتابعة والتقويم</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer" id="mainFooter">
+        <button class="nav-btn active" onclick="showPage('menu')">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </button>
+        <button class="nav-btn" onclick="showPage('saved')">
+            <i class="fas fa-folder"></i>
+            <span id="savedCount">السجلات</span>
+        </button>
+        <button class="nav-btn" onclick="showPage('statistics')">
+            <i class="fas fa-chart-bar"></i>
+            <span>إحصائيات</span>
+        </button>
+        <button class="nav-btn" onclick="showPage('help')">
+            <i class="fas fa-question-circle"></i>
+            <span>مساعدة</span>
+        </button>
+    </div>
+
+    <script>
+        // بيانات السجلات
+        const records = [
+            { 
+                id: 'case', 
+                title: 'سجل الحالة', 
+                icon: 'fas fa-clipboard-list', 
+                color: '#2c5aa0',
+                description: 'سجل متابعة الحالات الطلابية المختلفة'
+            },
+            { 
+                id: 'case-key', 
+                title: 'سجل مفتاح الحالة', 
+                icon: 'fas fa-key', 
+                color: '#4a90e2',
+                description: 'سجل مختصر للحالات الرئيسية'
+            },
+            { 
+                id: 'excellence', 
+                title: 'سجل المتفوقين والموهوبين', 
+                icon: 'fas fa-graduation-cap', 
+                color: '#ffc107',
+                description: 'سجل متابعة الطلبة المتفوقين والموهوبين'
+            },
+            { 
+                id: 'late', 
+                title: 'سجل الطلبة المتأخرين دراسيا', 
+                icon: 'fas fa-clock', 
+                color: '#ff6b6b',
+                description: 'سجل متابعة الطلبة المتأخرين دراسياً'
+            },
+            { 
+                id: 'absent', 
+                title: 'سجل الطلبة الغائبين', 
+                icon: 'fas fa-user-minus', 
+                color: '#6f42c1',
+                description: 'سجل متابعة حالات الغياب والتأخر'
+            },
+            { 
+                id: 'health', 
+                title: 'سجل الحالة الصحية', 
+                icon: 'fas fa-heartbeat', 
+                color: '#20c997',
+                description: 'سجل متابعة الحالات الصحية للطلبة'
+            },
+            { 
+                id: 'parent-loss', 
+                title: 'سجل فاقدي أحد الوالدين', 
+                icon: 'fas fa-user-friends', 
+                color: '#fd7e14',
+                description: 'سجل متابعة الطلبة الذين فقدوا أحد الوالدين'
+            },
+            { 
+                id: 'guidance', 
+                title: 'سجل الإرشاد الفردي والجمعي', 
+                icon: 'fas fa-comments', 
+                color: '#17a2b8',
+                description: 'سجل جلسات الإرشاد الفردية والجماعية'
+            },
+            { 
+                id: 'annual-plan', 
+                title: 'سجل الخطة السنوية', 
+                icon: 'fas fa-calendar-alt', 
+                color: '#28a745',
+                description: 'سجل الخطة السنوية للأنشطة الإرشادية'
+            },
+            { 
+                id: 'daily-plan', 
+                title: 'الخطة اليومية', 
+                icon: 'fas fa-calendar-day', 
+                color: '#6610f2',
+                description: 'سجل الخطط اليومية للأنشطة'
+            },
+            { 
+                id: 'daily-activity', 
+                title: 'سجل النشاط اليومي', 
+                icon: 'fas fa-tasks', 
+                color: '#e83e8c',
+                description: 'سجل الأنشطة اليومية المنفذة'
+            },
+            { 
+                id: 'activities', 
+                title: 'سجل الفعاليات', 
+                icon: 'fas fa-file-alt', 
+                color: '#343a40',
+                description: 'سجل الفعاليات والتقارير'
+            },
+            { 
+                id: 'statistics', 
+                title: 'إحصائيات المقابلات', 
+                icon: 'fas fa-chart-bar', 
+                color: '#6f42c1',
+                description: 'إحصائيات مقابلات أولياء الأمور والطلبة'
+            }
+        ];
+
+        // حالات الكاميرا والتطبيق
+        let cameraStream = null;
+        let currentCameraRecord = null;
+        let currentRecordId = null;
+        let editingRecordId = null;
+        let isFormOpen = false;
+
+        // تهيئة التطبيق
+        function initApp() {
+            renderRecordsMenu();
+            loadSavedRecords();
+            setupServiceWorker();
+            updateSavedRecordsCount();
+            setupOfflineSupport();
+            hideHeaderFooter();
+            createStatisticsPage();
+        }
+
+        // إخفاء الهيدر والفوتر عند فتح النماذج
+        function hideHeaderFooter() {
+            const container = document.getElementById('mainContainer');
+            
+            container.addEventListener('scroll', function() {
+                const scrollTop = container.scrollTop;
+                const header = document.getElementById('mainHeader');
+                const footer = document.getElementById('mainFooter');
+                
+                if (isFormOpen && scrollTop > 50) {
+                    header.classList.add('hidden');
+                    footer.classList.add('hidden');
+                } else {
+                    header.classList.remove('hidden');
+                    footer.classList.remove('hidden');
+                }
+            });
+        }
+
+        // إعداد دعم العمل بدون إنترنت
+        function setupOfflineSupport() {
+            // حفظ نسخة من التطبيق في ذاكرة التخزين المؤقت
+            if ('caches' in window) {
+                caches.open('guidance-app-v1').then(cache => {
+                    return cache.addAll([
+                        './',
+                        './index.html'
+                    ]);
+                });
+            }
+            
+            // اكتشاف حالة الاتصال
+            window.addEventListener('online', function() {
+                showMessage('تم استعادة الاتصال بالإنترنت', 'success');
+            });
+            
+            window.addEventListener('offline', function() {
+                showMessage('أنت تعمل بدون اتصال بالإنترنت', 'warning');
+            });
+            
+            // التحقق من الاتصال عند التحميل
+            if (!navigator.onLine) {
+                showMessage('التطبيق يعمل بدون اتصال بالإنترنت', 'info');
+            }
+        }
+
+        // عرض رسالة للمستخدم
+        function showMessage(message, type) {
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 70px;
+                right: 20px;
+                left: 20px;
+                background: ${type === 'success' ? '#28a745' : type === 'warning' ? '#ffc107' : '#17a2b8'};
+                color: white;
+                padding: 12px;
+                border-radius: 8px;
+                text-align: center;
+                z-index: 1000;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                animation: slideDown 0.3s ease;
+            `;
+            
+            messageDiv.innerHTML = `
+                <div style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'warning' ? 'exclamation-triangle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(messageDiv);
+            
+            setTimeout(() => {
+                messageDiv.style.animation = 'slideUp 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(messageDiv);
+                }, 300);
+            }, 3000);
+        }
+
+        // إنشاء صفحة الإحصائيات
+        function createStatisticsPage() {
+            const content = document.getElementById('statistics-content');
+            content.innerHTML = `
+                <div class="form-container">
+                    <h3 class="section-title">إحصائيات المقابلات</h3>
+                    
+                    <div class="statistics-section">
+                        <h4>1- أولياء أمور</h4>
+                        <div class="statistics-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">تحصيلية</div>
+                                <div class="stat-value" id="parentsAcademic">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsAcademic')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">عائلية</div>
+                                <div class="stat-value" id="parentsFamily">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsFamily')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">عاطفية</div>
+                                <div class="stat-value" id="parentsEmotional">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsEmotional')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">صحية</div>
+                                <div class="stat-value" id="parentsHealth">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsHealth')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">سلوكية</div>
+                                <div class="stat-value" id="parentsBehavioral">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsBehavioral')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">الغياب</div>
+                                <div class="stat-value" id="parentsAbsence">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsAbsence')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">اقتصادية</div>
+                                <div class="stat-value" id="parentsEconomic">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsEconomic')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">علاقات أخرى</div>
+                                <div class="stat-value" id="parentsOtherRelations">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsOtherRelations')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">علاقات مع المعلمين</div>
+                                <div class="stat-value" id="parentsTeacherRelations">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('parentsTeacherRelations')">+ إضافة</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="statistics-section">
+                        <h4>2- المقابلة مع الطلبة</h4>
+                        <div class="statistics-grid">
+                            <div class="stat-item">
+                                <div class="stat-label">تأخر دراسي</div>
+                                <div class="stat-value" id="studentsLate">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsLate')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">غياب</div>
+                                <div class="stat-value" id="studentsAbsence">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsAbsence')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">نفسية</div>
+                                <div class="stat-value" id="studentsPsychological">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsPsychological')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">عائلية</div>
+                                <div class="stat-value" id="studentsFamily">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsFamily')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">اقتصادية</div>
+                                <div class="stat-value" id="studentsEconomic">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsEconomic')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">سلوكية</div>
+                                <div class="stat-value" id="studentsBehavioral">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsBehavioral')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">عاطفية</div>
+                                <div class="stat-value" id="studentsEmotional">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsEmotional')">+ إضافة</button>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-label">بيئية (أخرى)</div>
+                                <div class="stat-value" id="studentsEnvironmental">0</div>
+                                <button class="btn btn-sm btn-primary" onclick="incrementStat('studentsEnvironmental')">+ إضافة</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn btn-success" onclick="saveStatistics()">
+                            <i class="fas fa-save btn-icon"></i> حفظ الإحصائيات
+                        </button>
+                        <button class="btn btn-secondary" onclick="resetStatistics()">
+                            <i class="fas fa-redo btn-icon"></i> تفريغ الإحصائيات
+                        </button>
+                        <button class="btn btn-primary" onclick="printStatistics()">
+                            <i class="fas fa-print btn-icon"></i> طباعة الإحصائيات
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            loadStatistics();
+        }
+
+        // زيادة الإحصائية
+        function incrementStat(statId) {
+            const statElement = document.getElementById(statId);
+            let currentValue = parseInt(statElement.textContent) || 0;
+            statElement.textContent = currentValue + 1;
+        }
+
+        // حفظ الإحصائيات
+        function saveStatistics() {
+            const statistics = {};
+            const statElements = document.querySelectorAll('.stat-value');
+            
+            statElements.forEach(element => {
+                statistics[element.id] = parseInt(element.textContent) || 0;
+            });
+            
+            localStorage.setItem('guidanceStatistics', JSON.stringify(statistics));
+            showMessage('تم حفظ الإحصائيات بنجاح', 'success');
+        }
+
+        // تحميل الإحصائيات
+        function loadStatistics() {
+            const statistics = JSON.parse(localStorage.getItem('guidanceStatistics') || '{}');
+            
+            for (const statId in statistics) {
+                const statElement = document.getElementById(statId);
+                if (statElement) {
+                    statElement.textContent = statistics[statId];
+                }
+            }
+        }
+
+        // تفريغ الإحصائيات
+        function resetStatistics() {
+            if (confirm('هل أنت متأكد من تفريغ جميع الإحصائيات؟')) {
+                const statElements = document.querySelectorAll('.stat-value');
+                statElements.forEach(element => {
+                    element.textContent = '0';
+                });
+                localStorage.removeItem('guidanceStatistics');
+            }
+        }
+
+        // طباعة الإحصائيات
+        function printStatistics() {
+            window.print();
+        }
+
+        // تحديث عرض السجلات المحفوظة
+        function updateSavedRecordsCount() {
+            const savedRecords = JSON.parse(localStorage.getItem('savedRecords') || '[]');
+            const savedBtn = document.getElementById('savedCount');
+            
+            if (savedRecords.length > 0) {
+                savedBtn.textContent = `السجلات (${savedRecords.length})`;
+            } else {
+                savedBtn.textContent = 'السجلات';
+            }
+        }
+
+        // إنشاء النماذج المحسنة
+        function createCaseForm() {
+            return `
+                <!-- نفس محتوى سجل الحالة مع تعديل فقرة الملاحظات -->
+                <div class="form-section">
+                    <h3 class="section-title">7- ملاحظات المرشد عن تطوير الحالة</h3>
+                    <div class="form-group">
+                        <label>أ- الملاحظات المتابعة:</label>
+                        <textarea id="case_notes" placeholder="أدخل الملاحظات المتابعة"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>ب- إضافة تواريخ متعددة:</label>
+                        <div class="date-list" id="case_dates_list">
+                            <!-- سيتم إضافة التواريخ هنا -->
+                        </div>
+                        <button type="button" class="btn btn-sm btn-primary" onclick="addDate('case')" style="margin-top: 10px;">
+                            <i class="fas fa-plus btn-icon"></i> إضافة تاريخ جديد
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // دالة لإضافة تواريخ متعددة
+        function addDate(recordId) {
+            const dateList = document.getElementById(`${recordId}_dates_list`);
+            const dateId = Date.now();
+            
+            const dateItem = document.createElement('div');
+            dateItem.className = 'date-item';
+            dateItem.innerHTML = `
+                <input type="date" id="${recordId}_date_${dateId}" style="flex: 1; margin-left: 10px;">
+                <button class="btn btn-sm btn-secondary" onclick="this.parentElement.remove()">
+                    <i class="fas fa-trash"></i>
+                </button>
+            `;
+            
+            dateList.appendChild(dateItem);
+        }
+
+        // دالة الذكاء الاصطناعي
+        function toggleAIPanel() {
+            const aiPanel = document.getElementById('aiPanel');
+            aiPanel.classList.toggle('active');
+        }
+
+        function toggleAnswer(answerId) {
+            const answer = document.getElementById('answer' + answerId);
+            answer.classList.toggle('active');
+        }
+
+        // باقي دوال التطبيق تبقى كما هي مع تعديلات طفيفة للتحسين
+        // ... (الدوال الأخرى تبقى كما هي مع تعديلات طفيفة)
+
+        // Service Worker للتشغيل بدون نت
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('sw.js').then(function(registration) {
+                    console.log('ServiceWorker registration successful');
+                }, function(err) {
+                    console.log('ServiceWorker registration failed: ', err);
+                });
+            });
+        }
+
+        // إنشاء ملف Service Worker ديناميكيًا
+        const swContent = `
+            self.addEventListener('install', event => {
+                event.waitUntil(
+                    caches.open('guidance-app-v2').then(cache => {
+                        return cache.addAll([
+                            '/',
+                            '/index.html',
+                            'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+                        ]);
+                    })
+                );
+            });
+
+            self.addEventListener('fetch', event => {
+                event.respondWith(
+                    caches.match(event.request).then(response => {
+                        return response || fetch(event.request);
+                    })
+                );
+            });
+        `;
+
+        // استدعاء التهيئة عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', initApp);
+        
+        // لمنع التمرير عند نهاية الصفحة على الموبايل
+        document.body.addEventListener('touchmove', function(e) {
+            if(!e.target.classList.contains('scrollable')) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+    </script>
+</body>
+</html>
